@@ -2,6 +2,7 @@
 title: "LUMS"
 collection: experience
 role: "Research Assistant"
+start: 2019-06-01
 duration: "June 2019 – June 2021"
 location: "Lahore, Pakistan"
 ---

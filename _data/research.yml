@@ -1,0 +1,6 @@
+- title: Collective communication for AI
+  text: Using multicast so large training jobs stop wasting datacenter bandwidth.
+- title: Flexible RDMA
+  text: Handling packet reordering on the network card, so networks can balance load freely.
+- title: Network verification
+  text: Splitting network specifications into safety and liveness properties that can be checked.

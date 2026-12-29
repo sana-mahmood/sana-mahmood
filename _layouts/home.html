@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<div class="lead">{{ content }}</div>
+
+<section id="research">
+<h2>Research</h2>
+<div class="grid topics">
+{% for r in site.data.research %}
+<div><h3>{{ r.title }}</h3><p>{{ r.text }}</p></div>
+{% endfor %}
+</div>
+</section>
+
+<section id="publications">
+<h2>Publications</h2>
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% for p in pubs %}
+<article class="paper">
+<h3><a href="{{ p.paperurl }}">{{ p.title }}</a></h3>
+<p>{{ p.authors | replace: site.author.name, "<strong>Sana Mahmood</strong>" }}</p>
+<p class="venue">{{ p.venue }} {{ p.date | date: "%Y" }}{% if p.arxiv %} · <a href="{{ p.arxiv }}">arXiv</a>{% endif %}{% if p.note %} · {{ p.note }}{% endif %}</p>
+</article>
+{% endfor %}
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<div class="grid jobs">
+{% assign jobs = site.experience | sort: "start" | reverse %}
+{% for e in jobs %}
+<div>
+<h3>{{ e.title }}</h3>
+<p>{{ e.role }}</p>
+<p class="muted">{{ e.duration }}, {{ e.location }}</p>
+{{ e.content | markdownify }}
+</div>
+{% endfor %}
+</div>
+</section>

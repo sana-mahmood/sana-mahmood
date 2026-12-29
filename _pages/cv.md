@@ -1,13 +1,5 @@
 ---
-layout: archive
-title: "CV"
 permalink: /cv/
-author_profile: true
-redirect_from:
-  - /resume
+redirect_to: /files/SanaMahmoodCV.pdf
+sitemap: false
 ---
-
-
-You can view or download my CV below:
-
-[📄 **Download CV (PDF)**](../files/SanaMahmoodCV.pdf){:target="_blank"}

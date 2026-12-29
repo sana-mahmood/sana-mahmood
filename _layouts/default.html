@@ -1,31 +1,46 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+<html lang="{{ site.locale | default: 'en-US' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ site.title | escape }}">
+<meta property="og:description" content="{{ site.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ site.author.photo | absolute_url }}">
+<link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<aside>
+<div class="panel">
+<img src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="900" height="1074">
+<div>
+{% if page.layout == "home" %}<h1 class="name">{{ site.author.name }}</h1>{% else %}<a class="name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>{% endif %}
+<p>{{ site.author.role }}<br>{{ site.author.affiliation }}<br>{{ site.author.location }}</p>
+</div>
+<nav aria-label="Main">
+<a href="{{ '/#research' | relative_url }}">Research</a>
+<a href="{{ '/#publications' | relative_url }}">Publications</a>
+<a href="{{ '/#experience' | relative_url }}">Experience</a>
+<a href="{{ site.author.cv | relative_url }}">CV</a>
+</nav>
+<p class="links">
+<a href="mailto:{{ site.author.email }}">Email</a>
+<a href="{{ site.author.scholar }}">Google Scholar</a>
+<a href="{{ site.author.github }}">GitHub</a>
+<a href="{{ site.author.linkedin }}">LinkedIn</a>
+</p>
+</div>
+</aside>
+<main id="main">
+{{ content }}
+</main>
+</div>
+</body>
 </html>

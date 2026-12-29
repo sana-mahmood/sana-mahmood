@@ -2,6 +2,7 @@
 title: "ByteDance Ltd."
 collection: experience
 role: "Software Engineering Intern (SDN)"
+start: 2025-05-01
 duration: "May 2025 – Aug 2025"
 location: "San Jose, CA"
 ---

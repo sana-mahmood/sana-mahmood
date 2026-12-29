@@ -2,6 +2,7 @@
 title: "i2c Inc."
 collection: experience
 role: "Software Engineer"
+start: 2018-06-01
 duration: "June 2018 – June 2019"
 location: "Lahore, Pakistan"
 ---
